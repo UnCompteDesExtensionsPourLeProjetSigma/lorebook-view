@@ -41,7 +41,7 @@ const tristateSelect = (name, current) =>
     `<select class="cl-input" data-field="${name}" data-type="tristate">${TRISTATE_OPTIONS.map(([value, label]) => option(value, label, current)).join('')}</select>`;
 
 const check = (name, value, label) =>
-    `<label class="lbv-check"><input type="checkbox" data-field="${name}" data-type="bool"${value ? ' checked' : ''}><span>${esc(label)}</span></label>`;
+    `<label class="lbv-check"><input type="checkbox" data-field="${name}" data-type="bool"${value ? ' checked' : ''}><span class="lbv-check-box"></span><span class="lbv-check-label">${esc(label)}</span></label>`;
 
 const stateOf = (entry) => (entry.constant ? 'constant' : entry.vectorized ? 'vectorized' : 'normal');
 

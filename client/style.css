@@ -495,14 +495,6 @@ body.lbv-resizing {
     resize: vertical;
 }
 
-.lbv-check {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-sm) 0;
-    cursor: pointer;
-}
-
 .lbv-section-title {
     margin-top: var(--space-sm);
     font-weight: 600;
@@ -603,18 +595,29 @@ body.lbv-resizing {
 
 .lbv-section-sub { color: var(--text-secondary); font-weight: 400; font-size: 0.85em; margin-left: var(--space-sm); }
 
-.lbv-toggle-row { display: flex; gap: var(--space-lg); flex-wrap: wrap; }
-
-.lbv-trigger-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-sm); }
-
-.lbv-toggle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-sm); }
-
 .lbv-check {
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
     padding: var(--space-xs) 0;
     cursor: pointer;
+    position: relative;
+}
+
+.lbv-check input[type="checkbox"] {
+    position: absolute;
+    inset: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    clip: rect(0, 0, 0, 0);
+    pointer-events: none;
+}
+
+.lbv-check:has(.lbv-check-box) input[type="checkbox"] {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .lbv-check-box {
@@ -625,8 +628,6 @@ body.lbv-resizing {
     background: transparent;
     flex-shrink: 0;
 }
-
-.lbv-check input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; }
 
 .lbv-check input[type="checkbox"]:checked + .lbv-check-box {
     background: var(--accent, #7c9cff);

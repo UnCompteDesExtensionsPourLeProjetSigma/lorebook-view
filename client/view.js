@@ -644,47 +644,13 @@ export function mountView(el, { api, store, ctx }) {
     }
 
     function setState(state) {
-        switch (name) {
-            case 'back': return back();
-            case 'save': void store.save(); return;
-            case 'revert': void store.revert(); return;
-            case 'toggle-picker': return togglePicker();
-            case 'open-picker': return openPicker();
-            case 'menu': ui.menuOpen = !ui.menuOpen; updateChrome(); return;
-            case 'open-manager': ui.menuOpen = false; updateChrome(); return openManager();
-            case 'delete-book': ui.menuOpen = false; updateChrome(); return deleteBook();
-            case 'rename-book': ui.menuOpen = false; updateChrome(); return renameBook();
-            case 'duplicate-book': ui.menuOpen = false; updateChrome(); return duplicateBook();
-            case 'export-book': ui.menuOpen = false; updateChrome(); return exportBook();
-            case 'open-usage': ui.menuOpen = false; updateChrome(); return openUsage();
-            case 'close-usage': ui.showUsage = null; renderEditorPane(); return;
-            case 'new': ui.menuOpen = false; updateChrome(); return newBook();
-            case 'import': ui.menuOpen = false; updateChrome(); closePicker(); refs.importInput.click(); return;
-            case 'retry-shelf': void store.loadShelf(); return;
-            case 'retry-book':
-            case 'reload-open': return void store.reloadOpen();
-            case 'dismiss-remote':
-                if (store.state.open) {
-                    store.state.open.remoteChanged = false;
-                    renderBanner();
-                }
-                return;
-            case 'add-entry': {
-                const uid = store.addEntry();
-                if (uid != null) selectEntry(uid);
-                return;
-            }
-            case 'duplicate-entry': {
-                const uid = store.duplicateEntry(ui.selectedUid);
-                if (uid != null) selectEntry(uid);
-                return;
-            }
-            case 'delete-entry': return deleteEntry();
-            case 'set-state': return setState(target.dataset.state);
-            case 'toggle-advanced': return toggleAdvanced(target);
-            case 'show-more': ui.rowLimit += ROW_CHUNK; renderRows(); return;
-            default: return;
-        }
+        const entry = currentEntry();
+        if (!entry) return;
+        entry.constant = state === 'constant';
+        entry.vectorized = state === 'vectorized';
+        store.markDirty();
+        renderEditorPane();
+        refreshRow(ui.selectedUid);
     }
 
     // ---- fields ----------------------------------------------------------

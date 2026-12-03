@@ -1,0 +1,13 @@
+{
+    "id": "lorebook-view",
+    "name": "Lorebook View",
+    "version": "0.2.0",
+    "author": "you",
+    "description": "Lorebook management as a view of its own: a searchable shelf, an entry list, and an editor with the essentials, saving through the app's own doors. The full manager is one click away.",
+    "requires": { "api": 2 },
+    "defaultOff": true,
+    "contributes": ["shell.view"],
+    "lazy": { "views": [{ "id": "lorebooks", "label": "Lorebooks", "icon": "fa-book-atlas" }] },
+    "client": "client/index.js",
+    "style": "client/style.css"
+}
